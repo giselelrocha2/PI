@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Categorias Expansíveis</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f2f2f2;
+        padding: 20px;
+    }
+
+    .categoria {
+        background: white;
+        margin-bottom: 10px;
+        border-radius: 6px;
+        overflow: hidden;
+        border: 1px solid #ddd;
+    }
+
+    .categoria-header {
+        padding: 15px;
+        cursor: pointer;
+        background: #007bff;
+        color: white;
+        font-size: 18px;
+    }
+
+    .categoria-conteudo {
+        display: none;
+        padding: 15px;
+        background: #fafafa;
+        border-top: 1px solid #ddd;
+        animation: fadeIn .3s;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+    .categoria-header:hover {
+        background: #0056b3;
+    }
+</style>
+</head>
+
+<body>
+
+<h2>Sistema de Categorias com Abrir/Fechar</h2>
+
+<div class="categoria">
+    <div class="categoria-header">📦 Categoria 1</div>
+    <div class="categoria-conteudo">
+        <p>Selecione uma opção:</p>
+        <label><input type="checkbox"> Item A</label><br>
+        <label><input type="checkbox"> Item B</label><br>
+        <label><input type="checkbox"> Item C</label>
+    </div>
+</div>
+
+<div class="categoria">
+    <div class="categoria-header">🎨 Categoria 2</div>
+    <div class="categoria-conteudo">
+        <p>Selecione um estilo:</p>
+        <label><input type="radio" name="estilo"> Estilo 1</label><br>
+        <label><input type="radio" name="estilo"> Estilo 2</label><br>
+        <label><input type="radio" name="estilo"> Estilo 3</label>
+    </div>
+</div>
+
+<div class="categoria">
+    <div class="categoria-header">⚙️ Categoria 3</div>
+    <div class="categoria-conteudo">
+        <p>Conteúdo livre dentro da categoria.</p>
+        <input type="text" placeholder="Digite algo...">
+    </div>
+</div>
+
+<script>
+    const categorias = document.querySelectorAll('.categoria-header');
+
+    categorias.forEach(header => {
+        header.addEventListener('click', () => {
+            const content = header.nextElementSibling;
+
+            // abrir / fechar
+            content.style.display = content.style.display === 'block' ? 'none' : 'block';
+        });
+    });
+</script>
+
+</body>
+</html>

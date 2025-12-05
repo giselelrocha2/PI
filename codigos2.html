@@ -1,0 +1,49 @@
+<nav class="menu">
+  <ul>
+    <li class="dropdown">
+      <a href="#">Categorias</a>
+      <ul class="submenu">
+        <li><a href="/cortinas">Cortinas</a></li>
+        <li><a href="/tapetes">Tapetes</a></li>
+        <li><a href="/almofadas">Almofadas</a></li>
+        <li><a href="/persianas">Persianas</a></li>
+        <li><a href="/ambientes">Ambientes</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+CSS
+css
+Copiar código
+.menu ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.menu ul li {
+  position: relative;
+  display: inline-block;
+}
+
+.menu ul li a {
+  padding: 10px 15px;
+  display: block;
+  text-decoration: none;
+}
+
+.submenu {
+  display: none;
+  position: absolute;
+  background: white;
+  border: 1px solid #ccc;
+  min-width: 150px;
+}
+
+.submenu li {
+  display: block;
+}
+
+.dropdown:hover > .submenu {
+  display: block;
+}
